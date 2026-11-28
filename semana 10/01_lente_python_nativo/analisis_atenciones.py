@@ -9,7 +9,10 @@ def explorar_atenciones(atenciones):
     cantidad = 0
     for atencion in atenciones:
         # Completamos aquí el contador.
-        pass
+        cantidad += 1
+        
+        print("Atenciones:, atencion ")
+        
 
     print("Atenciones:", cantidad)
     print("Campos:", list(atenciones[0]))
@@ -24,7 +27,9 @@ def contar_categorias(atenciones):
     for atencion in atenciones:
         # Los nombres ya vienen uniformes en el CSV.
         # Contamos cada categoría en su diccionario con .get().
-        pass
+        medicamentos = atencion("medicamento")
+        if medicamento not in medicamentos:
+            medicamentos[medicamento += 1]
 
     print("Medicamentos:", medicamentos)
     print("Hospitales:", hospitales)
