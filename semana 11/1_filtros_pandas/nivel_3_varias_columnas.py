@@ -16,7 +16,7 @@ from pathlib import Path
 
 ARCHIVO_CSV = Path(__file__).with_name("notas.csv")
 
-notas = pd.read_csv(ARCHIVO_CSV)
+notas = pd.read_csv(ARCHIVO_CSV)S
 
 
 # 1. Seleccione las columnas "nombre" y "examen" y "proyecto" guárdelas en la variable resultado
