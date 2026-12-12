@@ -18,3 +18,16 @@ Compruebe: python verificar.py r2
 
 # Escriba TODO su código debajo de esta línea
 
+filtro = ["Año", "Defunciones"]
+tabla_defunciones = datos[filtro] # datos[["Año", "Defunciones"]]
+total_defunciones = datos["Defunciones"].sum()
+promedio_defunciones = datos["Defunciones"].mean()
+max_defunciones = datos["Defunciones"].max()
+min_defunciones = datos["Defunciones"].min()
+
+print("Tabla de defunciones:\n", tabla_defunciones.head())
+print(f"Total de defunciones: {total_defunciones}")
+print(f"Promedio de defunciones: {promedio_defunciones:.2f}")
+print(f"Cantidad maxima defunciones: {max_defunciones}")
+print(f"Cantidad minima defunciones: {min_defunciones}")  
+

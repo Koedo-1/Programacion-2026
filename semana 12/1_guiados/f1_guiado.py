@@ -19,3 +19,13 @@ Compruebe: python verificar.py g1
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+print(Primeras 5 filas:, datos.head())#  Muestra las primeras 5 filas
+print(Últimas 3 filas:, datos.tail(3))# parmetrice el número de filas que queremos ver desde el final en 3
+print("Filas y columnas:", datos.shape)# Muestra cuántas filas y columnas hay
+print("Nombres de las columnas:", datos.columns)# Muestra la lista de nombres de las

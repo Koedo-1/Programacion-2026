@@ -16,5 +16,17 @@ RESULTADO ESPERADO: total_filas es 75.
 Compruebe: python verificar.py r1
 """
 
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
+
+
+
 # Escriba TODO su código debajo de esta línea
+
+total_filas = len(datos)
+primer_anio = datos["Año"].min()
+
 
