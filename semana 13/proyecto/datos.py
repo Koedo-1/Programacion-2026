@@ -35,4 +35,35 @@ Compruebe: python verificar.py datos
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
 
+from pathlib import Path
+import pandas as pd
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+def cargar_datos(RUTA):
+     try:
+          datos = pd.read_csv(RUTA)
+          return datos
+     except FileNotFoundError:
+          print(f"Error: No se encontró el archivo {RUTA}")
+          return None
+
+
 # Escriba TODO su código debajo de esta línea
+
+def agregar_saldo(df):
+     if not df is None:
+          df["Saldo"] = df["Nacimientos"] - df["Defunciones"]
+     return df 
+     
+
+def preparar_datos():
+     datos = cargar_datos(RUTA)
+     datos = agregar_saldo(datos)
+     return datos 
+
+
+if __name__ == "__main__":
+     print("Este es datos,py: la unica puerta de entrada a los datos")
+     print(preparar_datos())
+     cargar_datos("archivo_que_no_existe")

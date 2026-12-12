@@ -43,3 +43,45 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+def resumen(df):
+     resumen = {
+          "anios"  : len(df),
+          "total_nacimientos": int(df["Nacimientos"].sum())
+     }
+     return resumen
+
+def filtrar_periodo(df,inicio,fin):
+     """
+     Esta funcion filtra el DataFrame df 
+     para devolver solo las filas cuyo año
+     esté entre inicio y fin, ambos incluidos.
+     Retorna:
+     DataFrame filtrado con las filas que cumplen la condición.
+     """
+     filtro = (df["Año"] >= inicio) & (df["anio"] <= fin)
+     return df.loc[filtro]
+
+
+def anios_saldo_menor(df,saldo, limite):
+     """
+     Esta funcion va a filtrar las filas cuyo saldo es
+     menor que el limite 
+     """
+     filtro = (df[saldo] < limite)
+     return df.loc[filtro, ["anio", saldo]]
+
+
+def anio_record(df, columna):
+     maximo = df[columna].max() # Valor máximo de la columna
+     fila_max = df[df[columna] == maximo] # Filas donde la columna es igual al máximo
+     anio = int(fila_max["anio"].values[0]) # Valor del año correspondiente al máximo
+     valor = int(maximo)
+     return (anio, valor)
+
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
+     print("\nResumen:", resumen(df)) 

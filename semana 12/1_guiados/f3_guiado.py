@@ -13,6 +13,21 @@ CÓMO ENCONTRAR EL CSV (está en la misma carpeta que este archivo)
 
 Compruebe: python verificar.py g3
 """
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA)
 
 # Escriba TODO su código debajo de esta línea
+
+filtro = datos["Año"] >= 2010
+desde_2010 = datos[filtro]
+
+filtro = datos["Nacimientos"] > 80000
+muchos_nacimientos = datos[filtro]
+
+
+
+print("Tabla desde 2010:\n", desde_2010)
 

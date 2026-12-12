@@ -29,4 +29,8 @@ datos = pd.read_csv(RUTA)
 total_filas = len(datos)
 primer_anio = datos["Año"].min()
 
+print("Total de filas:", primer_anio)
 
+
+ultimos = datos.tail()
+datos None
